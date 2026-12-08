@@ -6,8 +6,8 @@ orders, cancel, modify, self-trade prevention, and strict input validation, with
 a correctness + property-based test suite and an honest latency/throughput
 benchmark.
 
-> Measured on Apple Silicon (Release, `-O3`): **~6.97M limit orders/sec**, with
-> an **engine-only p50 latency of ~68 ns** (clock overhead measured and
+> Measured on an Apple M1 (Release, `-O3`, median of 5 runs): **~5.49M limit orders/sec**, with
+> an **engine-only p50 latency of ~107 ns** (clock overhead measured and
 > subtracted). See [Benchmarks](#benchmarks).
 
 ## Features
@@ -84,21 +84,23 @@ ctest --test-dir build    # run tests via CTest
 
 ## Benchmarks
 
-`./build/lob_bench 2000000` (Release `-O3`, Apple Silicon). Latencies are
-measured per-op and the **`steady_clock::now()` pair overhead (~15 ns) is
+`./build/lob_bench 2000000` (Release `-O3`, Apple M1). One warm-up run is discarded, then the
+median of 5 runs is reported. Raw output for every run is in
+[`bench/results/apple-m1-2026-12-08.txt`](bench/results/apple-m1-2026-12-08.txt). Latencies are
+measured per-op and the **`steady_clock::now()` pair overhead (~18 ns) is
 measured and subtracted** to report engine-only time; batch throughput times the
 whole loop.
 
 | Phase | Throughput | p50 | p99 | p99.9 |
 |-------|-----------:|----:|----:|------:|
-| `add_limit` (match + rest, ~78% crossed) | **6.97M ops/s** | **68 ns** | 319 ns | 1.03 us |
-| `cancel` (random, ~2M-order book) | **2.55M ops/s** | 360 ns | 610 ns | 1.57 us |
+| `add_limit` (match + rest, ~78% crossed) | **5.49M ops/s** | **107 ns** | 398 ns | 1.19 us |
+| `cancel` (random, ~2M-order book) | **2.63M ops/s** | 316 ns | 648 ns | 1.81 us |
 
 The `index == physical` invariant is asserted at the end of the run.
 
 ## Correctness
 
-`lob_tests` runs **83 assertions** across 18 cases: fills, FIFO priority, price
+`lob_tests` runs **93 checks** across 20 cases: fills, FIFO priority, price
 improvement, multi-level sweeps, market IOC, cancel/modify semantics, duplicate-id
 rejection (regression for a real corruption bug), price/quantity validation,
 self-trade prevention, and a **randomized property test** (5,000 random ops)

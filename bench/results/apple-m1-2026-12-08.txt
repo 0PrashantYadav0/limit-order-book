@@ -1,0 +1,144 @@
+# lob_bench raw output
+# date: 2026-12-08  cpu: Apple M1  os: macOS 27.0.1  compiler: Apple clang version 21.0.0 (clang-2100.3.34.2)
+# commit: 6174fa3  build: Release -O3  command: ./build/lob_bench 2000000
+# one warm-up run discarded, then 5 measured runs
+
+######## run 1 ########
+=== Limit Order Book Benchmark ===
+operations per phase : 2000000
+measured clock overhead (now() pair): 17.8989 ns
+
+== Phase 1: add_limit (match + rest) ==
+  operations        : 2000000
+  batch throughput  : 5441856 ops/sec (wall 367.522 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 127.191 ns
+     p50  : 107.101 ns
+     p99  : 399.101 ns
+     p99.9: 1273.1 ns
+  (raw p50 incl. clock: 125 ns)
+  trades made       : 1554827 (77.7413% of ops crossed)
+  resting book      : 428628 orders (index == physical: yes)
+
+== Phase 2: cancel (random order, large book) ==
+  operations        : 2000000
+  batch throughput  : 2642032 ops/sec (wall 756.993 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 341.847 ns
+     p50  : 316.101 ns
+     p99  : 648.101 ns
+     p99.9: 1774.1 ns
+  (raw p50 incl. clock: 334 ns)
+  resting book      : 0 orders
+
+######## run 2 ########
+=== Limit Order Book Benchmark ===
+operations per phase : 2000000
+measured clock overhead (now() pair): 17.7681 ns
+
+== Phase 1: add_limit (match + rest) ==
+  operations        : 2000000
+  batch throughput  : 5502938 ops/sec (wall 363.442 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 125.644 ns
+     p50  : 107.232 ns
+     p99  : 398.232 ns
+     p99.9: 1190.23 ns
+  (raw p50 incl. clock: 125 ns)
+  trades made       : 1554827 (77.7413% of ops crossed)
+  resting book      : 428628 orders (index == physical: yes)
+
+== Phase 2: cancel (random order, large book) ==
+  operations        : 2000000
+  batch throughput  : 2632567 ops/sec (wall 759.715 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 343.376 ns
+     p50  : 316.232 ns
+     p99  : 649.232 ns
+     p99.9: 1982.23 ns
+  (raw p50 incl. clock: 334 ns)
+  resting book      : 0 orders
+
+######## run 3 ########
+=== Limit Order Book Benchmark ===
+operations per phase : 2000000
+measured clock overhead (now() pair): 18.1399 ns
+
+== Phase 1: add_limit (match + rest) ==
+  operations        : 2000000
+  batch throughput  : 5405612 ops/sec (wall 369.986 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 128.141 ns
+     p50  : 106.86 ns
+     p99  : 397.86 ns
+     p99.9: 1189.86 ns
+  (raw p50 incl. clock: 125 ns)
+  trades made       : 1554827 (77.7413% of ops crossed)
+  resting book      : 428628 orders (index == physical: yes)
+
+== Phase 2: cancel (random order, large book) ==
+  operations        : 2000000
+  batch throughput  : 2629656 ops/sec (wall 760.556 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 343.592 ns
+     p50  : 315.86 ns
+     p99  : 647.86 ns
+     p99.9: 1814.86 ns
+  (raw p50 incl. clock: 334 ns)
+  resting book      : 0 orders
+
+######## run 4 ########
+=== Limit Order Book Benchmark ===
+operations per phase : 2000000
+measured clock overhead (now() pair): 17.7427 ns
+
+== Phase 1: add_limit (match + rest) ==
+  operations        : 2000000
+  batch throughput  : 5493062 ops/sec (wall 364.096 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 125.937 ns
+     p50  : 107.257 ns
+     p99  : 398.257 ns
+     p99.9: 1190.26 ns
+  (raw p50 incl. clock: 125 ns)
+  trades made       : 1554827 (77.7413% of ops crossed)
+  resting book      : 428628 orders (index == physical: yes)
+
+== Phase 2: cancel (random order, large book) ==
+  operations        : 2000000
+  batch throughput  : 2590899 ops/sec (wall 771.933 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 349.397 ns
+     p50  : 316.257 ns
+     p99  : 690.257 ns
+     p99.9: 2940.26 ns
+  (raw p50 incl. clock: 334 ns)
+  resting book      : 0 orders
+
+######## run 5 ########
+=== Limit Order Book Benchmark ===
+operations per phase : 2000000
+measured clock overhead (now() pair): 17.8778 ns
+
+== Phase 1: add_limit (match + rest) ==
+  operations        : 2000000
+  batch throughput  : 5492184 ops/sec (wall 364.154 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 125.675 ns
+     p50  : 107.122 ns
+     p99  : 398.122 ns
+     p99.9: 1190.12 ns
+  (raw p50 incl. clock: 125 ns)
+  trades made       : 1554827 (77.7413% of ops crossed)
+  resting book      : 428628 orders (index == physical: yes)
+
+== Phase 2: cancel (random order, large book) ==
+  operations        : 2000000
+  batch throughput  : 2639324 ops/sec (wall 757.77 ms)
+  per-op latency (engine-only, clock overhead subtracted):
+     mean : 342.415 ns
+     p50  : 316.122 ns
+     p99  : 648.122 ns
+     p99.9: 2024.12 ns
+  (raw p50 incl. clock: 334 ns)
+  resting book      : 0 orders
